@@ -1,0 +1,78 @@
+<!--list-manage.wxml-->
+<view class="container">
+  <!-- 顶部提示 -->
+  <view class="tip-card card">
+    <text class="tip-icon">💡</text>
+    <text class="tip-text">长按清单可以重命名或删除</text>
+  </view>
+
+  <!-- 清单列表 -->
+  <view class="lists-container">
+    <view 
+      wx:for="{{lists}}"
+      wx:key="_id"
+      class="list-item card"
+      bindlongpress="showActions"
+      data-id="{{item._id}}"
+      data-name="{{item.name}}"
+      data-index="{{index}}">
+      
+      <view class="list-icon">{{item.icon}}</view>
+      <view class="list-content">
+        <text class="list-name">{{item.name}}</text>
+        <text class="list-count">{{item.count || 0}} 个商品</text>
+      </view>
+      <view class="list-arrow">›</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{lists.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text>还没有创建清单哦~</text>
+    </view>
+  </view>
+
+  <!-- 添加清单按钮 -->
+  <view class="add-btn-wrapper">
+    <button class="add-btn btn-primary" bindtap="showAddDialog">
+      <text class="add-icon">+</text>
+      <text>创建新清单</text>
+    </button>
+  </view>
+</view>
+
+<!-- 添加/编辑清单弹窗 -->
+<view class="dialog-mask" wx:if="{{showDialog}}" bindtap="hideDialog">
+  <view class="dialog" catchtap="stopPropagation">
+    <view class="dialog-title">{{dialogTitle}}</view>
+    <view class="dialog-content">
+      <view class="form-item">
+        <text class="form-label">清单名称</text>
+        <input 
+          class="dialog-input" 
+          placeholder="例如：秋冬穿搭" 
+          value="{{inputName}}"
+          bindinput="onInputChange"
+          maxlength="10"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">选择图标</text>
+        <view class="icon-picker">
+          <view 
+            wx:for="{{iconList}}"
+            wx:key="*this"
+            class="icon-item {{selectedIcon === item ? 'active' : ''}}"
+            bindtap="selectIcon"
+            data-icon="{{item}}">
+            {{item}}
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="dialog-actions">
+      <button class="dialog-btn btn-cancel" bindtap="hideDialog">取消</button>
+      <button class="dialog-btn btn-confirm" bindtap="confirmDialog">确定</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,82 @@
+<!--item-detail.wxml-->
+<view class="container">
+  <!-- 商品图片 -->
+  <view class="detail-image">
+    <image wx:if="{{item.imageUrl}}" src="{{item.imageUrl}}" mode="aspectFill"></image>
+    <view class="detail-image-placeholder" wx:else>
+      <text class="placeholder-icon">📷</text>
+      <text class="placeholder-text">暂无图片</text>
+    </view>
+  </view>
+
+  <!-- 商品信息卡片 -->
+  <view class="detail-card card">
+    <view class="detail-header">
+      <text class="detail-title">{{item.name}}</text>
+      <view class="status-badge tag tag-{{item.status}}">
+        {{item.status === 'want' ? '🟡 想要' : item.status === 'bought' ? '✅ 已买' : item.status === 'love' ? '⭐ 最爱' : '❌ 不买了'}}
+      </view>
+    </view>
+
+    <view class="detail-info">
+      <view class="info-row">
+        <text class="info-label">📋 所属清单</text>
+        <text class="info-value">{{item.listName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">📅 添加时间</text>
+        <text class="info-value">{{item.createTime}}</text>
+      </view>
+      <view class="info-row" wx:if="{{item.updateTime !== item.createTime}}">
+        <text class="info-label">🔄 更新时间</text>
+        <text class="info-value">{{item.updateTime}}</text>
+      </view>
+    </view>
+
+    <view class="divider" wx:if="{{item.note}}"></view>
+
+    <view class="detail-note" wx:if="{{item.note}}">
+      <text class="note-label">📝 备注说明</text>
+      <text class="note-content">{{item.note}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="action-card card">
+    <text class="action-title">快捷操作</text>
+    <view class="action-buttons">
+      <button class="action-btn" bindtap="changeStatus" data-status="want">
+        <text class="action-icon">🟡</text>
+        <text class="action-text">想要</text>
+      </button>
+      <button class="action-btn" bindtap="changeStatus" data-status="bought">
+        <text class="action-icon">✅</text>
+        <text class="action-text">已买</text>
+      </button>
+      <button class="action-btn" bindtap="changeStatus" data-status="love">
+        <text class="action-icon">⭐</text>
+        <text class="action-text">最爱</text>
+      </button>
+      <button class="action-btn" bindtap="changeStatus" data-status="no">
+        <text class="action-icon">❌</text>
+        <text class="action-text">不买了</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <button class="bar-btn" bindtap="editItem">
+      <text class="bar-icon">✏️</text>
+      <text class="bar-text">编辑</text>
+    </button>
+    <button class="bar-btn" bindtap="shareItem">
+      <text class="bar-icon">📤</text>
+      <text class="bar-text">分享</text>
+    </button>
+    <button class="bar-btn btn-delete" bindtap="deleteItem">
+      <text class="bar-icon">🗑️</text>
+      <text class="bar-text">删除</text>
+    </button>
+  </view>
+</view>

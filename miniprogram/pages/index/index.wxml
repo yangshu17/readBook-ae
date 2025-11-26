@@ -1,0 +1,84 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 顶部统计卡片 -->
+  <view class="stats-card card">
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-number primary-color">{{totalCount}}</text>
+        <text class="stat-label text-hint">全部种草</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number" style="color: #4CAF50;">{{boughtCount}}</text>
+        <text class="stat-label text-hint">已买到手</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-number" style="color: #FF9800;">{{wantCount}}</text>
+        <text class="stat-label text-hint">还在犹豫</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-box" bindtap="goToSearch">
+    <text class="iconfont icon-search">🔍</text>
+    <text class="search-placeholder">搜索商品...</text>
+  </view>
+
+  <!-- 清单筛选器 -->
+  <scroll-view class="list-filter" scroll-x>
+    <view class="filter-tabs">
+      <view 
+        class="filter-tab {{currentListId === '' ? 'active' : ''}}"
+        bindtap="switchList"
+        data-id="">
+        全部 ({{totalCount}})
+      </view>
+      <view 
+        wx:for="{{lists}}"
+        wx:key="_id"
+        class="filter-tab {{currentListId === item._id ? 'active' : ''}}"
+        bindtap="switchList"
+        data-id="{{item._id}}">
+        {{item.name}} ({{item.count || 0}})
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 商品列表 -->
+  <view class="items-container">
+    <view 
+      wx:for="{{items}}"
+      wx:key="_id"
+      class="item-card card"
+      bindtap="goToDetail"
+      data-id="{{item._id}}">
+      
+      <view class="item-image-wrapper">
+        <image class="item-image" wx:if="{{item.imageUrl}}" src="{{item.imageUrl}}" mode="aspectFill"></image>
+        <view class="item-image-placeholder" wx:else>
+          <text class="placeholder-icon">📷</text>
+        </view>
+        <!-- 状态标签 -->
+        <view class="item-status-badge tag-{{item.status}}">
+          {{item.status === 'want' ? '🟡 想要' : item.status === 'bought' ? '✅ 已买' : item.status === 'love' ? '⭐ 最爱' : '❌ 不买了'}}
+        </view>
+      </view>
+      
+      <view class="item-content">
+        <text class="item-name text-primary">{{item.name}}</text>
+        <text class="item-note text-secondary" wx:if="{{item.note}}">{{item.note}}</text>
+        <view class="item-footer">
+          <text class="item-list-name text-hint">📋 {{item.listName || '默认清单'}}</text>
+          <text class="item-time text-hint">{{item.createTime}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{items.length === 0}}">
+      <text class="empty-icon">📦</text>
+      <text>还没有种草商品哦~</text>
+      <text class="text-small" style="margin-top: 16rpx;">点击底部「添加」按钮开始记录吧</text>
+    </view>
+  </view>
+</view>

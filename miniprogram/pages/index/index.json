@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "清单喵",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#FF6B9D",
+  "backgroundTextStyle": "light",
+  "usingComponents": {}
+}

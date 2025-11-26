@@ -1,0 +1,175 @@
+/**app.wxss**/
+page {
+  background: #FFF5F7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+/* 通用容器 */
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* 按钮重置 */
+button {
+  background: initial;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+button:focus {
+  outline: 0;
+}
+
+button::after {
+  border: none;
+}
+
+/* 主色调变量 */
+.primary-color {
+  color: #FF6B9D;
+}
+
+.bg-primary {
+  background-color: #FF6B9D;
+}
+
+/* 通用卡片样式 */
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(255, 107, 157, 0.08);
+}
+
+/* 通用按钮样式 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 48rpx;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #FF6B9D 0%, #FF8FB8 100%);
+  color: #FFFFFF;
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  border: 2rpx solid #FF6B9D;
+  color: #FF6B9D;
+}
+
+/* 标签样式 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  margin-right: 16rpx;
+}
+
+.tag-want {
+  background: #FFF3E0;
+  color: #FF9800;
+}
+
+.tag-bought {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+.tag-love {
+  background: #FFE6F0;
+  color: #FF6B9D;
+}
+
+.tag-no {
+  background: #F5F5F5;
+  color: #999999;
+}
+
+/* 文本样式 */
+.text-primary {
+  color: #333333;
+}
+
+.text-secondary {
+  color: #666666;
+}
+
+.text-hint {
+  color: #999999;
+}
+
+.text-small {
+  font-size: 24rpx;
+}
+
+.text-medium {
+  font-size: 28rpx;
+}
+
+.text-large {
+  font-size: 32rpx;
+}
+
+/* 分割线 */
+.divider {
+  height: 1rpx;
+  background: #F0F0F0;
+  margin: 24rpx 0;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-state image {
+  width: 240rpx;
+  height: 240rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.6;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 32rpx;
+  opacity: 0.6;
+}
+
+.empty-state text {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 图片占位符 */
+.item-image-placeholder,
+.result-image-placeholder {
+  width: 200rpx;
+  height: 200rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-icon {
+  font-size: 80rpx;
+  opacity: 0.3;
+}

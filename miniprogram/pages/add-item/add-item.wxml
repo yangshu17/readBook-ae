@@ -1,0 +1,95 @@
+<!--add-item.wxml-->
+<view class="container">
+  <view class="form-card card">
+    <!-- 图片上传 -->
+    <view class="form-item">
+      <text class="form-label">商品图片</text>
+      <view class="image-upload">
+        <view class="image-preview" wx:if="{{imageUrl}}">
+          <image src="{{imageUrl}}" mode="aspectFill"></image>
+          <view class="image-remove" bindtap="removeImage">✕</view>
+        </view>
+        <view class="image-upload-btn" wx:else bindtap="chooseImage">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品名称 -->
+    <view class="form-item">
+      <text class="form-label">商品名称 *</text>
+      <input 
+        class="form-input" 
+        placeholder="例如：ZARA羊毛大衣"
+        value="{{name}}"
+        bindinput="onNameInput"
+        maxlength="50"
+      />
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <text class="form-label">备注说明</text>
+      <textarea 
+        class="form-textarea" 
+        placeholder="记录一下为什么种草、价格、使用感受等..."
+        value="{{note}}"
+        bindinput="onNoteInput"
+        maxlength="200"
+      />
+    </view>
+
+    <!-- 选择清单 -->
+    <view class="form-item">
+      <text class="form-label">添加到清单 *</text>
+      <picker 
+        mode="selector" 
+        range="{{lists}}" 
+        range-key="name"
+        value="{{listIndex}}"
+        bindchange="onListChange">
+        <view class="picker-view">
+          <text class="picker-text">{{lists[listIndex].name}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 状态选择 -->
+    <view class="form-item">
+      <text class="form-label">状态标记</text>
+      <view class="status-tags">
+        <view 
+          class="status-tag {{status === 'want' ? 'active' : ''}}"
+          bindtap="selectStatus"
+          data-status="want">
+          🟡 想要
+        </view>
+        <view 
+          class="status-tag {{status === 'bought' ? 'active' : ''}}"
+          bindtap="selectStatus"
+          data-status="bought">
+          ✅ 已买
+        </view>
+        <view 
+          class="status-tag {{status === 'love' ? 'active' : ''}}"
+          bindtap="selectStatus"
+          data-status="love">
+          ⭐ 最爱
+        </view>
+      </view>
+    </view>
+
+    <!-- 提示文本 -->
+    <view class="form-tip">
+      <text>💡 小贴士：可以直接在小红书复制笔记链接，回到小程序自动识别哦~</text>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-actions">
+    <button class="btn btn-outline" bindtap="reset">重置</button>
+    <button class="btn btn-primary" bindtap="submit">保存</button>
+  </view>
+</view>

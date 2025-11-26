@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/add-item/add-item",
+    "pages/item-detail/item-detail",
+    "pages/list-manage/list-manage",
+    "pages/search/search"
+  ],
+  "window": {
+    "backgroundColor": "#FFF5F7",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF6B9D",
+    "navigationBarTitleText": "清单喵",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF6B9D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "📋 清单"
+      },
+      {
+        "pagePath": "pages/add-item/add-item",
+        "text": "➕ 添加"
+      },
+      {
+        "pagePath": "pages/list-manage/list-manage",
+        "text": "⚙️ 管理"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
